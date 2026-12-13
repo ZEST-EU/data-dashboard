@@ -1,6 +1,11 @@
 // Thin wrappers over the two FIWARE APIs, hitting the same-origin `/api/*` paths
-// that vite.config.js proxies (and where the required FIWARE headers are added).
-// Nothing here knows about hosts, tenants, or auth — that all lives in the proxy.
+// that the dev Vite proxy / prod nginx forward to the oauth2-proxy gateway (which
+// adds the @context Link / Fiware-ServicePath headers and validates the token).
+// Hosts stay in the proxy; the bearer token and the per-user FIWARE tenant header
+// are attached here from the auth session (NGSILD-Tenant for Orion, Fiware-Service
+// for QuantumLeap) so the gateway routes each call to the logged-in user's tenant.
+
+import { authHeaders, tenantHeader } from '../auth/session.js';
 
 const ORION_BASE = '/api/orion';
 const QL_BASE = '/api/quantumleap';
@@ -12,7 +17,9 @@ const QL_BASE = '/api/quantumleap';
 export async function listDeviceMeasurements() {
     // limit=1000 is Orion's max page size; the BioPC feed has ~198 entities.
     const url = `${ORION_BASE}/ngsi-ld/v1/entities?type=DeviceMeasurement&options=keyValues&limit=1000`;
-    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    const res = await fetch(url, {
+        headers: authHeaders({ Accept: 'application/json', ...tenantHeader('NGSILD-Tenant') })
+    });
     if (!res.ok) {
         throw new Error(`Orion returned ${res.status} ${res.statusText}`);
     }
@@ -29,7 +36,9 @@ export async function getAttrHistory(entityId, attr, lastN = 50) {
     const url = `${QL_BASE}/v2/entities/${encodeURIComponent(entityId)}/attrs/${encodeURIComponent(
         attr
     )}?lastN=${lastN}`;
-    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    const res = await fetch(url, {
+        headers: authHeaders({ Accept: 'application/json', ...tenantHeader('Fiware-Service') })
+    });
     const body = await res.json().catch(() => ({}));
 
     if (body && body.error) {

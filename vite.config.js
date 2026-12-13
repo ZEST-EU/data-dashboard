@@ -17,9 +17,9 @@ export default defineConfig(({ mode }) => {
     // zest-data-api — the PostgreSQL-backed store for experimental datasets
     // (separate from the Orion/QuantumLeap live feed above).
     const dataApiUrl = env.VITE_DATA_API_URL || 'http://localhost:8091';
-    // Tenant for Orion-LD reads. Defaults to the BioPC feed; set VITE_ORION_TENANT=
-    // (empty) to target the zest-cloud mock data in the default tenant.
-    const orionTenant = env.VITE_ORION_TENANT ?? '/';
+    // The tenant is no longer injected by the proxy — the SPA derives it from the
+    // logged-in user's Keycloak group and sends NGSILD-Tenant / Fiware-Service
+    // itself, so the dev proxy just lets those headers pass through.
     const ngsiContext = env.VITE_NGSILD_CONTEXT || DEFAULT_CONTEXT;
 
     return {
@@ -39,9 +39,8 @@ export default defineConfig(({ mode }) => {
                                 'Link',
                                 `<${ngsiContext}>; rel="http://www.w3.org/ns/json-ld#context"; type="application/ld+json"`
                             );
-                            if (orionTenant) {
-                                proxyReq.setHeader('NGSILD-Tenant', orionTenant);
-                            }
+                            // NGSILD-Tenant and Authorization are set by the SPA and
+                            // forwarded as-is (http-proxy preserves request headers).
                         });
                     }
                 },

@@ -1,11 +1,17 @@
 # Rendered at container start from this template by nginx's envsubst entrypoint
-# (values for ${ORION_URL} / ${QUANTUMLEAP_URL} / ${ORION_TENANT} /
-# ${NGSILD_CONTEXT} come from the environment — see the Dockerfile for defaults).
+# (values for ${ORION_URL} / ${QUANTUMLEAP_URL} / ${NGSILD_CONTEXT} / ${DATA_API_URL}
+# come from the environment — see the Dockerfile for defaults).
 #
 # This server does the two jobs the Vite dev-server proxy does in development:
 #   1. serve the built SPA (with history fallback), and
-#   2. reverse-proxy the same-origin /api/* paths the browser calls to Orion-LD
-#      and QuantumLeap, injecting the FIWARE headers each one requires.
+#   2. reverse-proxy the same-origin /api/* paths the browser calls.
+#
+# Auth model: ${ORION_URL}/${QUANTUMLEAP_URL} point at the oauth2-proxy gateway,
+# which validates the bearer token the SPA attaches and forwards to Orion/QL. The
+# per-user tenant header (NGSILD-Tenant / Fiware-Service) is set by the SPA itself
+# (it knows the tenant from the token) and passes through — so there is no static
+# ORION_TENANT here anymore. We still add the constant @context Link and
+# Fiware-ServicePath headers, and forward the Authorization header to the gateway.
 
 server {
     listen      80;
@@ -35,22 +41,26 @@ server {
         try_files $uri $uri/ /index.html;
     }
 
-    # Orion-LD (NGSI-LD): strip the /api/orion prefix, add the @context Link
-    # header, and add NGSILD-Tenant when ORION_TENANT is set (nginx drops a
-    # header whose value is the empty string, matching the dev proxy).
+    # Orion-LD (NGSI-LD) via the gateway: strip /api/orion, add the @context Link
+    # header, forward the SPA's bearer token, and let the SPA-set NGSILD-Tenant
+    # header pass through (not overridden here — it is per-user now).
     location /api/orion/ {
         proxy_pass         ${ORION_URL}/;
         proxy_http_version 1.1;
         proxy_set_header   Link '<${NGSILD_CONTEXT}>; rel="http://www.w3.org/ns/json-ld#context"; type="application/ld+json"';
-        proxy_set_header   NGSILD-Tenant "${ORION_TENANT}";
+        proxy_set_header   Authorization $http_authorization;
+        proxy_set_header   NGSILD-Tenant $http_ngsild_tenant;
     }
 
-    # QuantumLeap (NGSI-v2): strip the /api/quantumleap prefix and add the
-    # mandatory Fiware-ServicePath header.
+    # QuantumLeap (NGSI-v2) via the gateway: strip /api/quantumleap, add the
+    # mandatory Fiware-ServicePath header, forward the bearer, and pass the
+    # SPA-set Fiware-Service (tenant) header through.
     location /api/quantumleap/ {
         proxy_pass         ${QUANTUMLEAP_URL}/;
         proxy_http_version 1.1;
         proxy_set_header   Fiware-ServicePath "/";
+        proxy_set_header   Authorization $http_authorization;
+        proxy_set_header   Fiware-Service $http_fiware_service;
     }
 
     # zest-data-api: experimental dataset store (PostgreSQL). Strip /api/data and

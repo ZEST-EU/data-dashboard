@@ -608,6 +608,221 @@ body {
     margin: 0;
 }
 
+/* --- Status badge variants (experiments: process/suitability/curation) --- */
+.badge-good {
+    color: var(--series-2);
+    border-color: color-mix(in srgb, var(--series-2) 35%, transparent);
+    background: color-mix(in srgb, var(--series-2) 12%, transparent);
+}
+.badge-info {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    background: var(--accent-weak);
+}
+.badge-warn {
+    color: #b7791f;
+    border-color: color-mix(in srgb, #d69e2e 40%, transparent);
+    background: color-mix(in srgb, #d69e2e 14%, transparent);
+}
+.badge-bad {
+    color: #e34948;
+    border-color: color-mix(in srgb, #e34948 38%, transparent);
+    background: color-mix(in srgb, #e34948 12%, transparent);
+}
+.badge-muted {
+    color: var(--text-secondary);
+}
+.badge-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+}
+
+/* --- Section label between content blocks --- */
+.section-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin: 4px 0 -4px;
+}
+
+/* --- Metadata grid + key/value rows (experiment detail) --- */
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+.kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+.kv:last-child {
+    border-bottom: none;
+}
+.kv-label {
+    color: var(--muted);
+}
+.kv-value {
+    text-align: right;
+    font-weight: 500;
+}
+
+/* --- Stat tiles (biomass outcome) --- */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+}
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-1);
+}
+.stat-value {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+}
+.stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* --- Wizard stepper --- */
+.stepper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 4px;
+}
+.step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--muted);
+}
+.step.is-active {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    background: var(--accent-weak);
+}
+.step.is-done {
+    color: var(--series-2);
+}
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    font-size: 11px;
+    font-weight: 600;
+}
+.step.is-active .step-num {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* --- Forms (define experiment / export) --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.select {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font-size: 13px;
+}
+.check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 6px 14px;
+}
+.check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.check-item input {
+    accent-color: var(--accent);
+}
+.check-item.is-disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+/* --- Info/restriction banner (accent-tinted) --- */
+.banner-note {
+    background: var(--accent-weak);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* --- Segmented control (export scope/format) --- */
+.segmented {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.seg {
+    padding: 6px 14px;
+    border: none;
+    border-right: 1px solid var(--border);
+    background: var(--surface-1);
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+}
+.seg:last-child {
+    border-right: none;
+}
+.seg:hover {
+    background: var(--surface-2);
+}
+.seg.is-active {
+    background: var(--accent);
+    color: #fff;
+}
+.export-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+}
+
 /* --- Responsive: stack the sidebar on narrow screens ------------- */
 @media (max-width: 760px) {
     .dashboard {
@@ -624,4 +839,119 @@ body {
     .chart-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* --- Auth: user chip in the header ------------------------------- */
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.user-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    text-align: right;
+}
+.user-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+.user-tenant {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.logout-button {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.logout-button:hover {
+    background: var(--accent-weak);
+}
+
+/* --- Auth: login screen ------------------------------------------ */
+.login-screen {
+    flex: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--page);
+    padding: 24px;
+}
+.login-card {
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+}
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.login-brand img {
+    border-radius: 10px;
+}
+.login-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+.login-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 6px 0 20px;
+}
+.login-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+.login-input {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    outline: none;
+}
+.login-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-weak);
+}
+.login-error {
+    background: color-mix(in srgb, #e34948 12%, transparent);
+    color: #e34948;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+.login-button {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: default;
 }

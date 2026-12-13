@@ -4,8 +4,8 @@ import {
     getDataset,
     uploadDataset,
     deleteDataset,
-    downloadAllUrl,
-    downloadFileUrl
+    downloadDataset,
+    downloadFile
 } from '../api/datasets.js';
 
 function fmtDate(iso) {
@@ -164,13 +164,18 @@ function DatasetDetail({ datasetId }) {
                 <span className="detail-label">Files</span>
                 <div className="file-links">
                     {detail.files.map((f) => (
-                        <a key={f.id} className="btn btn-sm" href={downloadFileUrl(datasetId, f.id)}>
+                        <button
+                            key={f.id}
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() => downloadFile(datasetId, f.id, f.filename)}
+                        >
                             ↓ {f.filename} <span className="muted">({fmtSize(f.size_bytes)})</span>
-                        </a>
+                        </button>
                     ))}
-                    <a className="btn btn-sm" href={downloadAllUrl(datasetId)}>
+                    <button type="button" className="btn btn-sm" onClick={() => downloadDataset(datasetId)}>
                         ↓ All (zip)
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -280,12 +285,13 @@ export default function DatasetsPage() {
                                                 className="row-actions"
                                                 onClick={(e) => e.stopPropagation()}
                                             >
-                                                <a
+                                                <button
                                                     className="btn btn-sm"
-                                                    href={downloadAllUrl(d.dataset_id)}
+                                                    type="button"
+                                                    onClick={() => downloadDataset(d.dataset_id)}
                                                 >
                                                     Download
-                                                </a>
+                                                </button>
                                                 <button
                                                     className="btn btn-sm btn-danger"
                                                     type="button"

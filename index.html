@@ -8,6 +8,9 @@
     </head>
     <body>
         <div id="root"></div>
+        <!-- Runtime config (window.__ENV__). Must load before the app bundle.
+             Dev: served from public/env.js. Prod: overwritten at container start. -->
+        <script src="/env.js"></script>
         <script type="module" src="/src/main.jsx"></script>
     </body>
 </html>
